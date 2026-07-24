@@ -1,0 +1,38 @@
+class SparseTable {
+public:
+    vector<vector<lli>> st;   // sparse table
+    vector<lli> logVal;       // precomputed logs
+    lli n;
+
+    // Constructor
+    SparseTable(vector<lli> &arr) {
+        n = arr.size();
+        logVal.resize(n + 1);
+        logVal[1] = 0;
+        for (lli i = 2; i <= n; i++)
+            logVal[i] = logVal[i / 2] + 1;
+
+        lli K = logVal[n] + 1;  // max power of 2 needed
+        st.assign(K, vector<lli>(n));
+
+        // level 0 initialization
+        for (lli i = 0; i < n; i++)
+            st[0][i] = arr[i];
+
+        // build sparse table
+        for (lli k = 1; k < K; k++) {
+            for (lli i = 0; i + (1LL << k) <= n; i++) {
+                st[k][i] = st[k - 1][i] + st[k - 1][i + (1LL << (k - 1))]; 
+                // change '+' to min/max if needed
+            }
+        }
+    }
+
+    // Query sum on range [L, R]
+    lli query(lli L, lli R) {
+        lli len = R - L + 1;
+        lli k = logVal[len];
+        return st[k][L] + st[k][R - (1LL << k) + 1]; 
+        // change '+' to min/max if needed
+    }
+};

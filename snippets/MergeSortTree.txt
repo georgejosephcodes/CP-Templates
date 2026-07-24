@@ -1,0 +1,67 @@
+class DistinctQuery {
+    int n;
+    vector<int> arr;
+    vector<int> next_right;
+    vector<vector<int>> tree;
+ 
+    // Merge two sorted child segments
+    void mergeNodes(int treeNode) {
+        const auto &L = tree[2 * treeNode];
+        const auto &R = tree[2 * treeNode + 1];
+        tree[treeNode].resize(L.size() + R.size());
+        merge(L.begin(), L.end(), R.begin(), R.end(), tree[treeNode].begin());
+    }
+ 
+    // Build merge sort tree on next_right array
+    void build(int treeNode, int start, int end) {
+        if (start == end) {
+            tree[treeNode].push_back(next_right[start]);
+            return;
+        }
+        int mid = (start + end) / 2;
+        build(2 * treeNode, start, mid);
+        build(2 * treeNode + 1, mid + 1, end);
+        mergeNodes(treeNode);
+    }
+ 
+    // Query number of elements whose next occurrence > right
+    int query(int treeNode, int start, int end, int left, int right) const {
+        if (start > right || end < left) return 0;
+        if (start >= left && end <= right) {
+            const auto &v = tree[treeNode];
+            return v.end() - upper_bound(v.begin(), v.end(), right);
+        }
+        int mid = (start + end) / 2;
+        int op1 = query(2 * treeNode, start, mid, left, right);
+        int op2 = query(2 * treeNode + 1, mid + 1, end, left, right);
+        return op1 + op2;
+    }
+ 
+public:
+    // Constructor builds the structure
+    DistinctQuery(const vector<int> &input) {
+        arr = input;
+        n = arr.size();
+        tree.resize(4 * n);
+        next_right.resize(n);
+ 
+        unordered_map<int, int> last;
+        for (int i = n - 1; i >= 0; i--) {
+            if (last.count(arr[i])) next_right[i] = last[arr[i]];
+            else next_right[i] = n;
+            last[arr[i]] = i;
+        }
+ 
+        build(1, 0, n - 1);
+    }
+ 
+    // Public interface for queries
+    int distinctCount(int L, int R) const {
+        return query(1, 0, n - 1, L, R);
+    }
+};
+
+
+Build = O(n log n)
+Query = O(log² n)
+Space = O(n log n)

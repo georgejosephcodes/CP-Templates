@@ -1,0 +1,22 @@
+int n, q, timer=0;
+vector<int> tin, tout;
+vector<ll> val;
+vector<vector<int>> adj;
+
+void dfs(int u, int p) {
+    tin[u] = timer++;
+    for (auto v: adj[u]) {
+        if (v == p) continue;
+        dfs(v,u);
+    }
+    tout[u] = timer++;
+}
+
+    vector<ll> flat(2*n+2,0);
+    for (int i=1;i<=n;i++) {
+        flat[tin[i]] += val[i];
+        flat[tout[i]+1] -= val[i];
+    }
+
+
+now build segment tree

@@ -1,0 +1,10 @@
+int timer = -1;
+vector<lli> flat,tin,tout;
+void dfs(int v, int p, vector<int>& values) {
+    tin[v] = ++timer;
+    flat.pb(values[v]);
+    for (int u : adj[v]) {
+        if (u != p) dfs(u, v, values);
+    }
+    tout[v] = timer;
+}

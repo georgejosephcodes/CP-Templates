@@ -1,0 +1,77 @@
+class SegmentTree {
+public:
+    vector<lli> seg, lazy;
+    SegmentTree(lli n) {
+        seg.resize(4 * n + 1);
+        lazy.resize(4 * n + 1);
+    }
+
+    void build(lli idx, lli segStart, lli segEnd, vector<lli> &arr) {
+        if (segStart == segEnd) {
+            seg[idx] = arr[segStart];
+            return;
+        }
+        lli mid = (segStart + segEnd) / 2;
+        build(2 * idx + 1, segStart, mid, arr);
+        build(2 * idx + 2, mid + 1, segEnd, arr);
+        seg[idx] = seg[2 * idx + 1] + seg[2 * idx + 2];
+    }
+
+
+    lli query(lli idx, lli segStart, lli segEnd, lli queryLeft, lli queryRight) {
+        if (segEnd < queryLeft || segStart > queryRight)
+            return 0;
+        if (segStart >= queryLeft && segEnd <= queryRight)
+            return seg[idx];
+        lli mid = (segStart + segEnd) / 2;
+        lli leftSum = query(2 * idx + 1, segStart, mid, queryLeft, queryRight);
+        lli rightSum = query(2 * idx + 2, mid + 1, segEnd, queryLeft, queryRight);
+        return leftSum + rightSum;
+    }
+
+
+    void pointUpdate(lli idx, lli segStart, lli segEnd, lli targetIdx, lli newValue) {
+        if (segStart == segEnd) {
+            seg[idx] = newValue;
+            return;
+        }
+        lli mid = (segStart + segEnd) / 2;
+        if (targetIdx <= mid)
+            pointUpdate(2 * idx + 1, segStart, mid, targetIdx, newValue);
+        else
+            pointUpdate(2 * idx + 2, mid + 1, segEnd, targetIdx, newValue);
+
+        seg[idx] = seg[2 * idx + 1] + seg[2 * idx + 2];
+    }
+
+
+    void rangeUpdate(lli idx, lli segStart, lli segEnd, lli updateLeft, lli updateRight, lli addValue) {
+        if (lazy[idx] != 0) {
+            seg[idx] += lazy[idx] * (segEnd - segStart + 1);
+            if (segStart != segEnd) {
+                lazy[2 * idx + 1] += lazy[idx];
+                lazy[2 * idx + 2] += lazy[idx];
+            }
+            lazy[idx] = 0;
+        }
+
+
+        if (segStart > updateRight || segEnd < updateLeft)
+            return;
+
+        if (segStart >= updateLeft && segEnd <= updateRight) {
+            seg[idx] += addValue * (segEnd - segStart + 1);
+            if (segStart != segEnd) {
+                lazy[2 * idx + 1] += addValue;
+                lazy[2 * idx + 2] += addValue;
+            }
+            return;
+        }
+
+        lli mid = (segStart + segEnd) / 2;
+        rangeUpdate(2 * idx + 1, segStart, mid, updateLeft, updateRight, addValue);
+        rangeUpdate(2 * idx + 2, mid + 1, segEnd, updateLeft, updateRight, addValue);
+
+        seg[idx] = seg[2 * idx + 1] + seg[2 * idx + 2];
+    }
+};

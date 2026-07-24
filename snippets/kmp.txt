@@ -1,0 +1,45 @@
+class KMP {
+public:
+    vector<int> computeLPS(string &pattern) {
+        int n = pattern.size();
+        vector<int> lps(n, 0);
+        int len = 0;
+
+        for (int i = 1; i < n; i++) {
+            while (len > 0 && pattern[i] != pattern[len])
+                len = lps[len - 1];
+
+            if (pattern[i] == pattern[len])
+                lps[i] = ++len;
+        }
+        return lps;
+    }
+
+    bool isFound(string &text, string &pattern) {
+        int n = text.size();
+        int m = pattern.size();
+        vector<int> lps = computeLPS(pattern);
+        int i = 0, j = 0;
+
+        while (i < n) {
+            if (text[i] == pattern[j]) {
+                i++, j++;
+                if (j == m) return true;
+            } else {
+                if (j > 0) j = lps[j - 1];
+                else i++;
+            }
+        }
+        return false;
+    }
+
+    int findPeriod(string &s) {
+        int n = s.size();
+        vector<int> lps = computeLPS(s);
+        int period = n - lps[n - 1];
+
+        if (n % period == 0)
+            return period;
+        return n;
+    }
+};

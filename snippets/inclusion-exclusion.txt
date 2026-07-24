@@ -1,0 +1,25 @@
+ll get_multiples(ll m, ll prev, ll num){
+    vector<ll> factors = wheel(prev/num);
+
+    ll totalMultiples = m/num;
+    ll res = totalMultiples;
+
+    ll facSize = factors.size();
+
+    for(ll mask = 1; mask < (1LL << facSize); mask++){
+        ll parity = __builtin_popcount(mask) & 1;
+        ll currTerm = 1;
+
+        for(ll j = 0; j < facSize; j++){
+            if(mask & (1LL << j)){
+                currTerm *= factors[j];
+            }
+        }
+
+        if(parity)
+            res -= totalMultiples / currTerm;
+        else
+            res += totalMultiples / currTerm;
+    }
+    return res;
+}

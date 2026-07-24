@@ -1,0 +1,19 @@
+vector<lli> generate_palindromes(lli N) {
+    vector<lli> result;
+    for (int len = 1; ; len++) {
+        int half_len = (len + 1) / 2;
+        lli start = (len == 1 ? 1 : pow(10, half_len - 1));
+        lli end = pow(10, half_len);
+        for (lli half = start; half < end; ++half) {
+            string half_str = to_string(half);
+            string full = half_str;
+
+            if (len % 2 == 1) half_str.pop_back();
+            reverse(half_str.begin(), half_str.end());
+            full += half_str;
+            lli pal = stoll(full);
+            if (pal > N) return result;  // Stop early
+            result.push_back(pal);
+        }
+    }
+}

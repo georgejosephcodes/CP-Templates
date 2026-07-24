@@ -1,0 +1,137 @@
+vector<int> lp(globalSize, 0);
+vector<int> primes;
+
+void sieve_lpf() {
+    for (int i = 2; i < globalSize; i++) {
+        if (lp[i] == 0) {
+            lp[i] = i;
+            primes.push_back(i);
+        }
+        for (int p : primes) {
+            if (p > lp[i] || 1LL * i * p >= globalSize) break;
+            lp[i * p] = p;
+        }
+    }
+}
+
+
+    sieve_lpf();    
+    lli t;cin>>t;while(t--) Biku_Chiku();
+    do this thing
+    for finding prime factors in logN complexity
+
+
+
+void factorize(long long x, map<long long,int>& m) {
+    if (x < globalSize) {
+        while (x > 1) {
+            int p = lp[x];
+            int cnt = 0;
+            while (x % p == 0) {
+                x /= p;
+                cnt++;
+            }
+            m[p] += cnt;
+        }
+    } else {
+        for (int p : primes) {
+            if (1LL * p * p > x) break;
+            if (x % p == 0) {
+                int cnt = 0;
+                while (x % p == 0) {
+                    x /= p;
+                    cnt++;
+                }
+                m[p] += cnt;
+            }
+        }
+        if (x > 1) m[x]++;
+    }
+}
+
+
+// ✅ New helper: returns prime factors as vector (without multiplicity)
+vector<long long> getPrimeFactors(long long x) {
+    vector<long long> factors;
+    if (x < globalSize) {
+        while (x > 1) {
+            int p = lp[x];
+            factors.push_back(p);
+            while (x % p == 0) x /= p;
+        }
+    } else {
+        for (int p : primes) {
+            if (1LL * p * p > x) break;
+            if (x % p == 0) {
+                factors.push_back(p);
+                while (x % p == 0) x /= p;
+            }
+        }
+        if (x > 1) factors.push_back(x);
+    }
+    return factors;
+}
+
+// ✅ New helper: returns prime factors with multiplicity
+vector<long long> getPrimeFactorsWithMultiplicity(long long x) {
+    vector<long long> factors;
+    if (x < globalSize) {
+        while (x > 1) {
+            int p = lp[x];
+            while (x % p == 0) {
+                factors.push_back(p);
+                x /= p;
+            }
+        }
+    } else {
+        for (int p : primes) {
+            if (1LL * p * p > x) break;
+            while (x % p == 0) {
+                factors.push_back(p);
+                x /= p;
+            }
+        }
+        if (x > 1) factors.push_back(x);
+    }
+    return factors;
+}
+
+// only primes
+vector<long long> getPrimeFactors(long long x) {
+    vector<long long> factors;
+    if (x < globalSize) {
+        while (x > 1) {
+            int p = lp[x];
+            factors.push_back(p);
+            while (x % p == 0) x /= p;
+        }
+    } else {
+        for (int p : primes) {
+            if (1LL * p * p > x) break;
+            if (x % p == 0) {
+                factors.push_back(p);
+                while (x % p == 0) x /= p;
+            }
+        }
+        if (x > 1) factors.push_back(x);
+    }
+    return factors;
+}
+
+
+int main() {
+    sieve_lpf();
+
+    long long x = 360;
+
+    auto uniq = getPrimeFactors(x);
+    auto all  = getPrimeFactorsWithMultiplicity(x);
+
+    cout << "Unique factors: ";
+    for (auto p : uniq) cout << p << " ";  // 2 3 5
+    cout << "\n";
+
+    cout << "With multiplicity: ";
+    for (auto p : all) cout << p << " ";   // 2 2 2 3 3 5
+    cout << "\n";
+}

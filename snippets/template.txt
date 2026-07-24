@@ -1,0 +1,149 @@
+/*
+.--..--..--..--..--..--..--..--..--..--..--..--..--..--..--..--..--..--..--..--. 
+/ .. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \
+\ \/\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ \/ /
+ \/ /`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'\/ / 
+ / /\                                                                        / /\ 
+/ /\ \ ██████╗ ██╗██╗  ██╗██╗   ██╗     ██████╗██╗  ██╗██╗██╗  ██╗██╗   ██╗ / /\ \
+\ \/ / ██╔══██╗██║██║ ██╔╝██║   ██║    ██╔════╝██║  ██║██║██║ ██╔╝██║   ██║ \ \/ /
+ \/ /  ██████╔╝██║█████╔╝ ██║   ██║    ██║     ███████║██║█████╔╝ ██║   ██║  \/ / 
+ / /\  ██╔══██╗██║██╔═██╗ ██║   ██║    ██║     ██╔══██║██║██╔═██╗ ██║   ██║  / /\ 
+/ /\ \ ██████╔╝██║██║  ██╗╚██████╔╝    ╚██████╗██║  ██║██║██║  ██╗╚██████╔╝ / /\ \
+\ \/ / ╚═════╝ ╚═╝╚═╝  ╚═╝ ╚═════╝      ╚═════╝╚═╝  ╚═╝╚═╝╚═╝  ╚═╝ ╚═════╝  \ \/ /
+ \/ /                                                                        \/ / 
+ / /\.--..--..--..--..--..--..--..--..--..--..--..--..--..--..--..--..--..--./ /\ 
+/ /\ \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \/\ \
+\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `' /
+ `--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--' 
+ */
+#pragma GCC optimize("O3,unroll-loops")
+#include<bits/stdc++.h>
+#include<ext/pb_ds/assoc_container.hpp>
+#include<ext/pb_ds/tree_policy.hpp>
+
+using namespace std;
+using namespace __gnu_pbds;
+
+typedef long long int lli;
+typedef double db;
+typedef __int128_t llli;
+template<typename T> using os = tree<T, null_type, less<T>, rb_tree_tag, tree_order_statistics_node_update>;
+template<typename T> using ms = multiset<T>;
+template<typename T> using oms = tree<T, null_type, less_equal<T>, rb_tree_tag, tree_order_statistics_node_update>;
+template<typename T1, typename T2> using p = pair<T1, T2>;
+
+#define M 998244353
+#define PI 3.141592653589793238462643383279
+#define globalSize 10000010
+#define localSize 100010
+#define maxlong 4000000000000000000LL
+#define minlong (-4000000000000000000LL)
+#define nl '\n'
+#define setbits __builtin_popcountll
+#define vlli vector<lli>
+#define all(v) v.begin(), v.end()
+#define allr(v) v.rbegin(), v.rend()
+#define pb push_back
+#define ub upper_bound
+#define lb lower_bound
+#define fastIO ios::sync_with_stdio(0); cin.tie(0); cout.tie(0);
+#define py cout << "YES" << nl;
+#define pn cout << "NO" << nl;
+#define summer(v) accumulate((v).begin(), (v).end(), 0LL)
+#define int long long int
+#define flush cout.flush();
+struct hasher { size_t operator()(uint64_t x) const { static const uint64_t FIXED_RANDOM = chrono::steady_clock::now().time_since_epoch().count(); x += 0x9e3779b97f4a7c15; x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9; x = (x ^ (x >> 27)) * 0x94d049bb133111eb; return x ^ (x >> 31) ^ FIXED_RANDOM; } };
+
+#ifndef ONLINE_JUDGE
+    #define debug(x) cerr << #x << " = "; _print(x); cerr << nl;
+#else
+    #define debug(x)
+#endif
+
+void _print(lli a) { cerr << a; }
+void _print(db a) { cerr << a; }
+void _print(string a) { cerr << a; }
+void _print(char a) { cerr << a; }
+void _print(bool a) { cerr << a; }
+// int occurence = (min(i,n-k)-max(-1ll,i-k))*(min(j,m-k)-max(-1ll,j-k));
+
+template<class T> void _print(vector<T> v) { cerr << "[ "; for (T i : v) { _print(i); cerr << ", "; } cerr << "]"; }
+template<class T> void _print(set<T> v) { cerr << "[ "; for (T i : v) { _print(i); cerr << " "; } cerr << "]"; }
+template<class T> void _print(multiset<T> v) { cerr << "[ "; for (T i : v) { _print(i); cerr << " "; } cerr << "]"; }
+template<class T> void _print(os<T> v) { cerr << "[ "; for (T i : v) { _print(i); cerr << " "; } cerr << "]"; }
+template<class T1, class T2> void _print(map<T1, T2> v) { cerr << "[ "; for (auto i : v) { _print(i.first); cerr << ": "; _print(i.second); cerr << ", "; } cerr << "]"; }
+template<class T1, class T2> void _print(vector<pair<T1, T2>> v) { cerr << "[ "; for (auto &i : v) { cerr << "("; _print(i.first); cerr << ", "; _print(i.second); cerr << ") "; } cerr << "]" << nl; }
+
+lli inverse(lli base);
+lli lcm(lli a, lli b);
+lli gcd(lli a, lli b);
+lli exp(lli a,lli b);
+lli ceil(lli a,lli b);
+vector<lli> divisors(lli num);
+void sieve();
+void allDiv(int upto);
+void prime_factor_count();
+vector<lli> prime_divisors(lli x);
+bool isPrimeNum(lli n);
+bool isPerfectSquare(lli n);
+void decToBin(lli n);
+void binToDec(string s);
+lli sqrt(lli num);
+int dy[] = {-1,0,1,0};
+int dx[] = {0,1,0,-1};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+void Biku_Chiku() {
+
+}
+
+
+
+
+
+
+
+
+int32_t main(){
+    fastIO;
+    #ifndef ONLINE_JUDGE
+        freopen("/home/georgejoseph/Codeforces/Error.txt", "w", stderr);
+    #endif
+    Biku_Chiku();
+
+}
+
+
+
+
+
+
+
+lli exp(lli a, lli b) { lli ans = 1; while (b) { ans = (b & 1 ? (ans * a) % M : ans); a = (a * a) % M; b >>= 1; } return ans; }
+lli inverse(lli base) { return exp(base, M - 2); } 
+lli gcd(lli a, lli b) { while (b) a %= b, swap(a, b); return a; } 
+lli lcm(lli a, lli b) { return (a && b) ? (a / gcd(a, b)) * b : 0; }
+lli ceil(lli a,lli b) { return (a+b-1)/b;}
+lli sqrt(lli a) { lli l = 0, r = 1e9 + 1; while (r - l > 1) { lli mid = (l + r) / 2; if (mid <= a / mid) l = mid; else r = mid; } return l; }
+vector<lli> divisors(lli num) { vector<lli> v; for (lli i = 1; i * i <= num; i++) if (num % i == 0) { v.pb(i); if (num / i != i) v.pb(num / i); } return v; }
+bool isPrimeNum(lli n) { return (n < 2) ? false : (n <= 3) ? true : (n % 2 == 0 || n % 3 == 0) ? false : ([](lli n) { for (lli i = 5; i * i <= n; i += 6) if (n % i == 0 || n % (i + 2) == 0) return false; return true; })(n); }
+bool isPerfectSquare(lli n) { return n >= 0 && (lli)sqrt(n) * (lli)sqrt(n) == n; }
+void decToBin(lli n) {cerr << bitset<32>(n) << '\n';}
+void binToDec(string s) { cerr << (s.empty() ? 0 : stoll(s, nullptr, 2)) << nl; }
+
+

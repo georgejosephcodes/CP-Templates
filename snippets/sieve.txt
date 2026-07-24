@@ -1,0 +1,13 @@
+void sieve() {
+  // declare isPrime array
+ vector<bool> isPrime(1e7+10,1);
+  // used 1 to assume all are prime initially
+    isPrime[0] = isPrime[1] = false;  
+    for (int i = 2; i * i < globalSize; i++) {
+        if (isPrime[i]) {
+            for (int j = i * i; j < globalSize; j += i) {
+                isPrime[j] = false;
+            }
+        }
+    }
+}
