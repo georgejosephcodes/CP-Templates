@@ -4,7 +4,7 @@ class DistinctQuery {
     vector<int> next_right;
     vector<vector<int>> tree;
  
-    // Merge two sorted child segments
+    // Merge two sorted child segments together
     void mergeNodes(int treeNode) {
         const auto &L = tree[2 * treeNode];
         const auto &R = tree[2 * treeNode + 1];
